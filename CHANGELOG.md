@@ -14,6 +14,8 @@ Possible sections are:
 <!-- next-header -->
 ## [Unreleased] - ReleaseDate
 
+## [0.2.13] - 2026-12-12
+
 ### Changed
 
 - bump `kml` to 0.15
