@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install Rust
         run: rustup update stable
       - name: Check compilation errors
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install rustfmt
         run: rustup update nightly && rustup component add rustfmt --toolchain nightly
       - name: Check formatting errors
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install Clippy
         run: rustup update stable && rustup component add clippy
       - name: Check lint errors
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install Rust toolchain
         run: rustup update stable
       - name: Check documentation errors
@@ -51,26 +51,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install Rust toolchain
         run: rustup update stable
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@cargo-llvm-cov
-      - name: Install rust-covfix
-        uses: actions-rs/install@v0.1
-        with:
-          crate: rust-covfix
-          version: 0.2.1
-          use-tool-cache: true
       - name: Generate test result and coverage report
         run: |
           cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info;
-          rust-covfix -o lcov-fixed.info lcov.info
       - name: Upload to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./lcov-fixed.info
+          files: ./lcov.info
           fail_ci_if_error: true
 
   publish-dry-run:
@@ -78,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install Rust toolchain
         run: rustup update stable
       - run: cargo publish --dry-run
