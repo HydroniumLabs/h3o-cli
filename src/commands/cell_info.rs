@@ -85,13 +85,9 @@ impl From<CellIndex> for CellInfo {
                 .resolution()
                 .pred()
                 .map(|res| value.parent(res).expect("parent").to_string()),
-            children: value
-                .resolution()
-                .succ()
-                .map(|res| {
-                    value.children(res).map(|cell| cell.to_string()).collect()
-                })
-                .unwrap_or_default(),
+            children: value.resolution().succ().map_or_default(|res| {
+                value.children(res).map(|cell| cell.to_string()).collect()
+            }),
             neighbors: value
                 .grid_disk_safe(1)
                 .map(|cell| cell.to_string())
