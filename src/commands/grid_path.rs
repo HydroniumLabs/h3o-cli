@@ -48,9 +48,11 @@ pub fn run(args: &Args) -> AnyResult<()> {
 
     let mut path = indexes
         .windows(2)
-        .flat_map(|segment| match segment[0].grid_path_cells(segment[1]) {
-            Ok(iter) => Either::Right(iter),
-            Err(err) => Either::Left(std::iter::once(Err(err))),
+        .flat_map(|segment| {
+            match segment[0].grid_path_cells::<Vec<_>>(segment[1]) {
+                Ok(path) => Either::Right(path.into_iter().map(Ok)),
+                Err(err) => Either::Left(std::iter::once(Err(err))),
+            }
         })
         .collect::<Result<Vec<_>, _>>()
         .context("compute paths")?;

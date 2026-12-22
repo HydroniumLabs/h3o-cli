@@ -97,19 +97,13 @@ fn geometry_to_cells(
     match geometry {
         Geometry::Line(line) => {
             plotter.add(line).context("invalid line")?;
-            plotter
-                .plot()
-                .collect::<Result<_, _>>()
-                .context("Line plot failed")
+            Ok(plotter.plot().collect())
         }
         Geometry::LineString(line_string) => {
             plotter
                 .add_batch(line_string.lines())
                 .context("invalid LineString")?;
-            plotter
-                .plot()
-                .collect::<Result<_, _>>()
-                .context("LineString plot failed")
+            Ok(plotter.plot().collect())
         }
         Geometry::Point(point) => Ok(std::iter::once(
             LatLng::try_from(point.0)
@@ -135,10 +129,7 @@ fn geometry_to_cells(
                     .add_batch(line_string.lines())
                     .context("invalid MultiLineString")?;
             }
-            plotter
-                .plot()
-                .collect::<Result<_, _>>()
-                .context("MultiLineString plot failed")
+            Ok(plotter.plot().collect())
         }
         Geometry::MultiPolygon(polygons) => {
             tiler.add_batch(polygons).context("invalid MultiPolygon")?;
