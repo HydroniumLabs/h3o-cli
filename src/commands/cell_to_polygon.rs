@@ -1,4 +1,4 @@
-//! Expose [`ToGeo::to_geom`]
+//! Expose [`h3o::geom::Solvent`]
 
 use anyhow::{Context, Result as AnyResult};
 use clap::{Parser, ValueEnum};

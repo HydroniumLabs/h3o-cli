@@ -1,4 +1,4 @@
-//! Expose [`ToCells::to_cells`]
+//! Expose [`h3o::geom::Plotter`] and [`h3o::geom::Tiler`]
 
 use anyhow::{Context, Result as AnyResult};
 use clap::{Parser, ValueEnum};
